@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Quest</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="one.js"></script>
+</head>
+<body>
+  <main class="login-screen" id="loginScreen">
+    <section class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">S</div>
+        <span>Study<span>Quest</span></span>
+      </div>
+      <p class="login-eyebrow">YOUR STUDY JOURNEY STARTS HERE</p>
+      <h1>Welcome back</h1>
+      <p class="login-description">Sign in to see your tasks, points, and class progress.</p>
+
+      <form id="loginForm">
+        <label for="loginStudentId">Student ID</label>
+        <input id="loginStudentId" name="studentId" autocomplete="username" placeholder="Enter your student ID" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="primary-button login-submit" type="submit">Sign in</button>
+      </form>
+
+      <div class="demo-note">
+        <strong>Demo sign-in</strong>
+        <span>Student ID: STU-2024-001</span>
+        <span>Password: studyquest</span>
+        <small>Demo only. This local app does not provide secure authentication.</small>
+      </div>
+    </section>
+  </main>
+
+  <main class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <span>Study<span>Quest</span></span>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span>✓</span> My Tasks
+        </button>
+        <button class="nav-item" data-view="leaderboard">
+          <span>♛</span> Leaderboard
+        </button>
+      </nav>
+
+      <div class="student-card">
+        <div class="avatar" id="studentAvatar">AG</div>
+        <div>
+          <strong id="sidebarName">Arjun Gupta</strong>
+          <small id="sidebarId">STU-2024-001</small>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <p>WELCOME BACK</p>
+          <h1 id="welcomeName">Good morning, Arjun!</h1>
+        </div>
+        <div class="header-actions">
+          <div class="streak"><span>🔥</span><strong id="streakCount">7</strong><small>day streak</small></div>
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme">☾</button>
+          <button class="sign-out-button" id="signOutButton">Sign out</button>
+        </div>
+      </header>
+
+      <section class="dashboard-view view active" id="dashboardView">
+        <div class="stats-grid">
+          <article class="stat-card purple">
+            <div class="stat-icon">★</div>
+            <div><small>TOTAL SCORE</small><strong id="totalScore">1,480</strong><span id="scoreGrowth">+120 this week</span></div>
+          </article>
+          <article class="stat-card blue">
+            <div class="stat-icon">✓</div>
+            <div><small>TASKS COMPLETED</small><strong id="completedCount">12</strong><span id="taskProgress">of 18 this week</span></div>
+          </article>
+          <article class="stat-card orange">
+            <div class="stat-icon">♛</div>
+            <div><small>MY RANK</small><strong id="rankValue">#4</strong><span>Top 8% of class</span></div>
+          </article>
+        </div>
+
+        <div class="main-grid">
+          <section class="panel tasks-panel">
+            <div class="panel-heading">
+              <div>
+                <p>TODAY'S PLAN</p>
+                <h2>Today's Tasks</h2>
+              </div>
+              <button class="text-button" id="completeAllButton">Complete all</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel progress-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p>WEEKLY GOAL</p>
+                  <h2>Progress</h2>
+                </div>
+              </div>
+              <div class="progress-ring" id="progressRing">
+                <div><strong id="progressPercent">67%</strong><span>completed</span></div>
+              </div>
+            </section>
+
+            <section class="panel interests-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <p>YOUR INTERESTS</p>
+                  <h2>Study Areas</h2>
+                </div>
+              </div>
+              <div class="interest-tags" id="interestTags">
+                <button data-interest="Science">🔬 Science</button>
+                <button data-interest="Technology">💻 Technology</button>
+                <button data-interest="Mathematics">📐 Mathematics</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel leaderboard-preview">
+          <div class="panel-heading">
+            <div>
+              <p>CLASS CHALLENGE</p>
+              <h2>Leaderboard</h2>
+            </div>
+            <button class="text-button" data-view-link="leaderboard">View full</button>
+          </div>
+          <div class="leaderboard-list" id="leaderboardPreview"></div>
+        </section>
+      </section>
+
+      <section class="tasks-view view" id="tasksView">
+        <div class="view-heading">
+          <div><p>YOUR ASSIGNMENTS</p><h2>All Study Tasks</h2></div>
+          <button class="primary-button" id="addTaskButton">+ Add task</button>
+        </div>
+        <div class="panel full-task-list" id="fullTaskList"></div>
+      </section>
+
+      <section class="leaderboard-view view" id="leaderboardView">
+        <div class="view-heading">
+          <div><p>CLASS CHALLENGE</p><h2>Top Students</h2></div>
+        </div>
+        <div class="podium" id="podium"></div>
+        <div class="panel full-leaderboard" id="fullLeaderboard"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-heading">
+        <h2>Add a study task</h2>
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      </div>
+      <label>Task name<input id="taskName" required placeholder="Revise chapter 5"></label>
+      <label>Subject
+        <select id="taskSubject">
+          <option>Science</option>
+          <option>Mathematics</option>
+          <option>Technology</option>
+          <option>English</option>
+        </select>
+      </label>
+      <label>Points<input id="taskPoints" type="number" min="10" max="500" value="50"></label>
+      <button class="primary-button" id="saveTaskButton" value="default">Add task</button>
+    </form>
+  </dialog>
+</body>
+</html>
